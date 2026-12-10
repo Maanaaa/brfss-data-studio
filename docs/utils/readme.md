@@ -1,5 +1,7 @@
 # Utils
 
+Scripts de préparation des données BRFSS 2024. Pour les installer, voir l'[Installation](#installation-une-seule-fois) ci-dessous.
+
 ## transform-to-csv.py
 
 Convertit un fichier SAS `.XPT` en `.csv`, sans perte de données.
@@ -13,7 +15,7 @@ Depuis la racine du projet :
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install pyreadstat pandas
+python -m pip install pyreadstat pandas pyarrow
 ```
 
 ### Utilisation
@@ -44,3 +46,23 @@ Le script crée `docs/dataset/USCODE24_LLCP_082125-variables.md`, qui contient :
 - la liste des sections et le nombre de variables par section ;
 - pour chaque variable : son code, son intitulé, sa section, la question exacte posée, son type ;
 - le tableau des valeurs possibles : la signification de chaque code (y compris « Don't know », « Refused »…), avec l'effectif, le % et le % pondéré.
+
+## xpt-to-parquet.py
+
+Construit le dataset de l'application : il extrait les 14 variables de l'étude depuis le `.XPT`, garde uniquement la population étudiée et enregistre le résultat en Parquet.
+
+```bash
+cd docs/dataset
+python ../utils/xpt-to-parquet.py
+```
+
+Le script utilise des chemins relatifs : il faut le lancer depuis `docs/dataset`, où se trouve `LLCP2024.XPT`.
+
+Il crée `docs/dataset/brfss_2024_cognitive_clean.parquet` (**76 715 lignes × 14 colonnes, 0,7 Mo**), en ne gardant que les répondants :
+
+- âgés de 45 ans et plus (`_AGEG5YR` entre 6 et 13) ;
+- ayant répondu Oui ou Non à la question sur le déclin cognitif (`CIMEMLO1` égal à 1 ou 2), ce qui retire aussi les États qui n'ont pas posé ce module.
+
+Le script affiche aussi un mini-benchmark : le temps de lecture du `.XPT` complet face à celui du Parquet, et le gain de taille.
+
+Les autres exclusions (codes 7, 9, valeurs vides) ne sont pas faites ici. Elles dépendent de la variable étudiée et sont appliquées au moment de l'analyse.
