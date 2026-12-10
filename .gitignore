@@ -1,1 +1,3 @@
 docs/dataset/LLCP2024.XPT
+.venv/
+docs/dataset/*.csv
