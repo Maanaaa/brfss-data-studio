@@ -51,6 +51,8 @@ Le script crée `docs/dataset/USCODE24_LLCP_082125-variables.md`, qui contient :
 
 Construit le dataset de l'application : il extrait les 14 variables de l'étude depuis le `.XPT`, garde uniquement la population étudiée et enregistre le résultat en Parquet.
 
+Ce script a été écrit et exécuté sur **Google Colab**. Le Parquet versionné dans le dépôt en est le résultat : inutile de le relancer pour utiliser l'application. Pour le relancer en local :
+
 ```bash
 cd docs/dataset
 python ../utils/xpt-to-parquet.py

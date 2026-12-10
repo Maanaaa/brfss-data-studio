@@ -4,6 +4,32 @@
 
 Application d'analyse et de visualisation de données réalisée dans le cadre de la SAÉ 501DW-1 *Concevoir une application d'analyse et de visualisation de données avec un framework Python*.
 
+## Sommaire
+
+- [Installation](#installation)
+  - [Avec Docker](#avec-docker)
+  - [En local](#en-local)
+- [Problématique](#problématique)
+- [Les données](#les-données)
+  - [Source](#source)
+  - [Périmètre retenu](#périmètre-retenu)
+  - [Nettoyage](#nettoyage)
+- [Technologies](#technologies)
+  - [Préparation des données](#préparation-des-données)
+- [Benchmark : choix du moteur de traitement](#benchmark--choix-du-moteur-de-traitement)
+
+## Installation
+
+> 🚧 Section à compléter.
+
+### Avec Docker
+
+<!-- À compléter : récupération de l'image Docker, commande de lancement, port, lien vers l'application en ligne. -->
+
+### En local
+
+<!-- À compléter : prérequis (version de Python), clonage du dépôt, environnement virtuel, installation des dépendances, lancement de Streamlit. -->
+
 ## Problématique
 
 > Chez les adultes américains âgés de 45 ans et plus, dans quelle mesure l'activité physique et le niveau d'études (réserve cognitive) atténuent-ils la prévalence du déclin cognitif et de la perte d'autonomie, par comparaison avec le poids des maladies cardio-métaboliques, de la dépression et des déficits sensoriels, à âge égal ?
